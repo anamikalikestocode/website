@@ -143,7 +143,7 @@ function room(){
   const g=$('#room').getContext('2d'),w=$('#pile').getContext('2d');seed=23;
   for(const c of [g,w]){c.canvas.width=Math.round(W*D);c.canvas.height=Math.round(H*D);c.scale(D,D);c.lineCap=c.lineJoin='round'}
   view(g);
-  const s=L.s,first=12,foot=phone?H*.485:H-3,bh=(foot-L.y-first*s)/s/5;
+  const s=L.s,first=12,foot=phone?$('.hi').getBoundingClientRect().top-$('.scene').getBoundingClientRect().top-10:H-3,bh=(foot-L.y-first*s)/s/5;
   // top cover, seen at an angle
   w.save();w.translate(L.x,L.y);w.scale(s,s);
   const [bw,dx]=PILE[0],l=dx-bw/2,rr=l+bw,top=new Path2D(`M${l+6} ${first+1} L${l+36} ${first-38} L${rr-36} ${first-38} L${rr-6} ${first+1} Z`);

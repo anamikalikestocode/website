@@ -109,9 +109,9 @@ html,body,.scroll{overscroll-behavior-x:none}
 .close:hover{background:var(--ink)}.close:hover svg{stroke:var(--paper)}
 .page :focus-visible{outline:2px solid var(--ink);outline-offset:3px}.page .scroll:focus-visible{outline:none}
 @media (max-width:760px),(max-aspect-ratio:1/1){
-  .content{--row:min(13.3vw,5.6vh);inset:auto 6.4vw auto;top:50vh;display:block}
-  .name{font-size:min(8.6vw,5.4vh)}
-  .hi{font-size:min(4.7vw,2.4vh)}
+  .content{--row:min(13.3vw,5.3vh);--row:min(13.3vw,5.3dvh);inset:auto 6.4vw calc(max(22px,env(safe-area-inset-bottom)) + 62px);display:block} /* always clear of the 2 logos */
+  .name{font-size:min(8.6vw,5.4vh);font-size:min(8.6vw,5.4dvh)}
+  .hi{font-size:min(4.7vw,2.4vh);font-size:min(4.7vw,2.4dvh)}
   h1{padding-left:calc(var(--row)*.8)}
   .menu{margin-top:1.2vh}
   .menu li{width:100%}
