@@ -4,8 +4,7 @@ html,body{height:100%;background:var(--ink);overflow:hidden}
 body{color:var(--paper);font-family:Literata,Georgia,serif;-webkit-font-smoothing:antialiased}
 .defs{position:absolute}
 .scene{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--ink)}
-canvas,#ground,.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.grain{z-index:5}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .content{--row:min(5.17vw,8.27vh);position:absolute;z-index:4;inset:0 auto 0 8vw;display:flex;flex-direction:column;justify-content:center}
 h1{font-weight:400;padding-left:calc(var(--row)*.76)}
 h1 span{display:block;width:max-content}
@@ -110,7 +109,7 @@ html,body,.scroll{overscroll-behavior-x:none}
 .close:hover{background:var(--ink)}.close:hover svg{stroke:var(--paper)}
 .page :focus-visible{outline:2px solid var(--ink);outline-offset:3px}.page .scroll:focus-visible{outline:none}
 @media (max-width:760px),(max-aspect-ratio:1/1){
-  .content{--row:min(13.3vw,6.2vh);inset:auto 6.4vw auto;top:47vh;display:block}
+  .content{--row:min(13.3vw,5.6vh);inset:auto 6.4vw auto;top:50vh;display:block}
   .name{font-size:min(8.6vw,5.4vh)}
   .hi{font-size:min(4.7vw,2.4vh)}
   h1{padding-left:calc(var(--row)*.8)}
@@ -122,12 +121,18 @@ html,body,.scroll{overscroll-behavior-x:none}
 }
 @media (prefers-reduced-motion:reduce){.js .rise,.pool,.mark circle,.mark b,.word i,.page,.post{transition:none!important}}
 
-/* white discs with a blue ring, so they read on the sky and on the hill */
+/* white discs with a blue ring, so they read on any part of the scene */
 .social{position:absolute;z-index:6;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:14px}
 .social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);color:var(--ink);transition:transform .2s,background .2s,color .2s}
 .social svg{width:18px;height:18px;fill:currentColor;display:block}
 .social a:hover{transform:translateY(-3px);background:var(--ink);color:var(--paper);border-color:var(--paper)}
 .social a:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+
+/* the books are links too */
+.book{position:absolute;display:block;transition:transform .3s cubic-bezier(.2,1.5,.4,1)}
+.book canvas{position:static;display:block;width:100%;height:100%}
+.book:hover{transform:translateX(-14px)}
+@media (prefers-reduced-motion:reduce){.book{transition:none}}
 
 /* writings: 3 in a row, sized to fit the window */
 #page-writings article{max-width:1400px;padding:26px 76px 20px 40px}#page-writings h2{margin:0 0 18px;font-size:clamp(34px,5vw,68px)}

@@ -1,6 +1,6 @@
 /* Desk lamp that follows the cursor. All artwork is drawn here in code. */
 (() => {
-const INK='#231ccb', PAPER='#fefefe', RAD=Math.PI/180;
+const INK='#231ccb', PAPER='#fefefe', RED='#f5473a', DARK='#7d0f14', RAD=Math.PI/180;
 const $=s=>document.querySelector(s);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
@@ -16,6 +16,13 @@ const items=[...document.querySelectorAll('#menu li')].map((li,i)=>{
     a.addEventListener('focus',()=>{if(ready&&a.matches(':focus-visible'))light(i)});a.addEventListener('blur',()=>light(-1));
   }
   return {li,label:li.querySelector('i'),x:0,y:0};
+});
+
+// the same 5 links, as books under the lamp (hidden from screen readers and the tab key, since the menu has them)
+const books=items.map(({li},i)=>{
+  const a=li.querySelector('a').cloneNode(false);a.className='book';a.tabIndex=-1;a.setAttribute('aria-hidden','true');
+  const c=document.createElement('canvas');a.append(c);$('#lamp').before(a);
+  return {a,c,title:li.querySelector('i').textContent};
 });
 
 /* ---------- pencil ---------- */
@@ -51,33 +58,23 @@ const base=sheet(260,140,130,118,g=>{
   const col=new Path2D('M-27 -98 L-27 -64 C-20 -55 20 -55 27 -64 L27 -98 Z');
   const body=new Path2D('M-109 -52 C-111 -36 -110 -26 -107 -15 C-84 10 84 10 107 -15 C110 -26 111 -36 109 -52 Z');
   const top=new Path2D();top.ellipse(0,-52,109,24,0,0,7);
-  g.fillStyle=PAPER;g.fill(body);
-  pencil(g,body,[-112,-60,112,8],5200,(x,y)=>.05+.6*Math.pow(Math.abs(x+18)/125,1.6)+(y>-10?.25:0),()=>1.42,12,INK,.46);
-  sketch(g,body,INK,1.5);
-  g.fillStyle=PAPER;g.fill(top);
-  pencil(g,top,[-112,-78,112,-26],2400,(x,y)=>(x>0?.42*(x/110):.06)+(Math.hypot(x/46,(y+56)/13)<1?.6:0),()=>-.22,13,INK,.4);
-  sketch(g,top,INK,1.6);
-  g.fillStyle=PAPER;g.fill(col);
-  pencil(g,col,[-28,-100,28,-54],420,(x)=>.12+.7*Math.pow(Math.abs(x-(-8))/36,1.5),()=>1.5,14,INK);
-  sketch(g,col,INK,1.6);
-  const cap=new Path2D();cap.ellipse(0,-98,27,8,0,0,7);g.fillStyle=PAPER;g.fill(cap);sketch(g,cap,INK,1.5);
+  g.fillStyle=RED;g.fill(body);
+  pencil(g,body,[-112,-60,112,8],5200,(x,y)=>.05+.6*Math.pow(Math.abs(x+18)/125,1.6)+(y>-10?.25:0),()=>1.42,12,DARK,.46);
+  sketch(g,body,DARK,1.5);
+  g.fillStyle=RED;g.fill(top);
+  pencil(g,top,[-112,-78,112,-26],2400,(x,y)=>(x>0?.42*(x/110):.06)+(Math.hypot(x/46,(y+56)/13)<1?.6:0),()=>-.22,13,DARK,.4);
+  sketch(g,top,DARK,1.6);
+  g.fillStyle=RED;g.fill(col);
+  pencil(g,col,[-28,-100,28,-54],420,(x)=>.12+.7*Math.pow(Math.abs(x-(-8))/36,1.5),()=>1.5,14,DARK);
+  sketch(g,col,DARK,1.6);
+  const cap=new Path2D();cap.ellipse(0,-98,27,8,0,0,7);g.fillStyle=RED;g.fill(cap);sketch(g,cap,DARK,1.5);
 });
 
 const arm=(len,side)=>sheet(len+60,90,30,45,g=>{ // runs along +x
   const a=new Path2D(`M0 -10 L${len} -9 L${len} 9 L0 10 Z`);
-  g.strokeStyle=INK;g.lineWidth=5;g.stroke(a);g.fillStyle=PAPER;g.fill(a);
-  pencil(g,a,[0,-10,len,10],2300,(x,y)=>(y*side>2?.5:.04)+(x<22||x>len-26?.22:0),()=>.05,14,INK,.5);
-  sketch(g,new Path2D(`M4 ${3*side} L${len-4} ${2.6*side}`),INK,1.7);
-  // coil spring
-  const from=26,to=len*.66,y=20*side,turns=Math.round((to-from)/10.5);
-  const coil=new Path2D();
-  for(let i=0;i<=turns*18;i++){
-    const t=i/18*Math.PI*2,x=from+(to-from)*i/(turns*18)+Math.cos(t)*7,yy=y+Math.sin(t)*8.5+Math.sin(i*.13)*.7;
-    i?coil.lineTo(x,yy):coil.moveTo(x,yy);
-  }
-  g.strokeStyle=INK;g.lineWidth=7;g.stroke(coil);sketch(g,coil,PAPER,2.5);
-  sketch(g,new Path2D(`M${from-12} ${9*side} L${from-5} ${y}`),PAPER,3);
-  sketch(g,new Path2D(`M${to+6} ${y} L${to+16} ${9*side}`),PAPER,3);
+  g.strokeStyle=DARK;g.lineWidth=5;g.stroke(a);g.fillStyle=RED;g.fill(a);
+  pencil(g,a,[0,-10,len,10],2300,(x,y)=>(y*side>2?.5:.04)+(x<22||x>len-26?.22:0),()=>.05,14,DARK,.5);
+  sketch(g,new Path2D(`M4 ${3*side} L${len-4} ${2.6*side}`),DARK,1.7);
 });
 const lowerArm=arm(LOWER,1), upperArm=arm(UPPER,-1);
 
@@ -95,20 +92,19 @@ const boltElbow=bolt(22), boltHead=bolt(19);
 const RIM=158, HW=99, HD=42;
 const head=sheet(270,240,232,120,g=>{
   const neck=new Path2D('M-2 -13 L-34 -15 L-34 15 L-2 13 Z');
-  g.fillStyle=PAPER;g.fill(neck);sketch(g,neck,INK,2);
-  pencil(g,neck,[-36,-16,0,16],160,(x,y)=>y>0?.7:.15,()=>0,12,INK);
-  const shell=new Path2D(`M-26 -20 C-40 -62 -98 -97 -${RIM} -${HW} A${HD} ${HW} 0 0 0 -${RIM} ${HW} C-98 98 -40 66 -26 22 C-20 8 -20 -8 -26 -20 Z`);
-  g.strokeStyle=INK;g.lineWidth=5;g.stroke(shell);g.fillStyle=PAPER;g.fill(shell);
+  g.fillStyle=RED;g.fill(neck);sketch(g,neck,DARK,2);
+  pencil(g,neck,[-36,-16,0,16],160,(x,y)=>y>0?.7:.15,()=>0,12,DARK);
+  const shell=new Path2D(`M-26 -26 C-28 -82 -84 -${HW} -${RIM} -${HW} A${HD} ${HW} 0 0 0 -${RIM} ${HW} C-84 ${HW} -28 82 -26 26 C-18 9 -18 -9 -26 -26 Z`);
+  g.strokeStyle=DARK;g.lineWidth=5;g.stroke(shell);g.fillStyle=RED;g.fill(shell);
   const flow=(x,y)=>Math.atan2(y*1.15,-(x+6))*-1+Math.PI; // strokes fan out from the neck
   const tt=x=>clamp((-x-22)/136,0,1);
   pencil(g,shell,[-202,-100,-18,100],15000,(x,y)=>{
     const v=y/lerp(22,HW,1-Math.pow(1-tt(x),2.1));
     return .02+(v>-.05?.5*Math.pow((v+.05)/1.05,1.5):0)+(v<-.8?.16:0)+(x>-40?.22:0);
-  },flow,15,INK,.42);
-  pencil(g,shell,[-202,10,-30,100],3200,(x,y)=>y>26?.42:.05,(x,y)=>flow(x,y)+1.25,9,INK,.36);
+  },flow,15,DARK,.42);
+  pencil(g,shell,[-202,10,-30,100],3200,(x,y)=>y>26?.42:.05,(x,y)=>flow(x,y)+1.25,9,DARK,.36);
   g.globalAlpha=.9;
-  sketch(g,new Path2D('M-112 -70 C-96 -62 -82 -50 -71 -35'),INK,3);
-  sketch(g,new Path2D('M-96 -72 C-88 -67 -81 -61 -76 -55'),INK,2);
+  sketch(g,new Path2D('M-128 -80 C-104 -78 -82 -70 -66 -55'),PAPER,4);
   g.globalAlpha=1;
   // the open mouth
   const mouth=new Path2D();mouth.ellipse(-RIM,0,HD,HW,0,0,7);
@@ -130,36 +126,75 @@ function layout(){
   const r=$('.scene').getBoundingClientRect();W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,2);
   for(const c of [back,lampC]){c.width=Math.round(W*D);c.height=Math.round(H*D)}
   phone=W<=760||W/H<=1;
-  const hill=$('#hill');
-  if(phone){
-    const s=Math.min(W/375,H/640),x=W-102*s,y=.268*H+36*s;
+    if(phone){
+    const s=Math.min(W/375,H/640),x=W-102*s,y=.268*H+20*s;
     L={x,y,s:.43*Math.min(s,(y-14)/262)};
-    const lw=W*.8/600,ly=y-70*lw;
-    hill.setAttribute('transform',`translate(${W-600*lw} ${ly}) scale(${lw})`);
-    hill.innerHTML=ledge;
-  }else{
+    }else{
     const k=W*.55/1000,gy=Math.min(H-292*k,H*.765+0);
     const s=Math.min(W/1440,(gy-34)/575);
     L={x:W-444*k,y:gy,s};
-    hill.setAttribute('transform',`translate(${W-1000*k} ${gy-124*k}) scale(${k})`);
-    hill.innerHTML=moonscape;
-  }
+    }
   for(const it of items){const b=it.label.getBoundingClientRect();it.x=b.left-r.left+b.width/2;it.y=b.top-r.top+b.height/2;it.x0=b.left-r.left}
-  dirty=true;
+  room();dirty=true;
 }
-const line=(d,w)=>`<path d="${d}" stroke-width="${w}"/>`;
-const shadow=(x,y,rx,ry)=>{seed=99;let s='';for(let i=0;i<1500;i++){const a=rnd()*6.283,q=Math.sqrt(rnd());s+=`M${(x+Math.cos(a)*q*rx).toFixed(1)} ${(y+Math.sin(a)*q*ry).toFixed(1)}h.1`}return `<path d="${s}" stroke="${INK}" stroke-width="1.9" stroke-linecap="round" opacity=".7"/>`};
-const moonscape=`<path fill="${PAPER}" filter="url(#wobble)" d="M-30 620 C40 400 140 280 290 188 C372 138 462 115 566 114 C690 113 782 124 880 150 C940 166 985 180 1040 199 L1040 620 Z"/>
-<g fill="none" stroke="${INK}" stroke-linecap="round" filter="url(#wobble)">${line('M178 342 C246 280 322 232 408 202',6)}${line('M244 386 C318 324 410 280 508 256',5)}${line('M752 250 C822 244 902 260 976 284',5)}${line('M628 344 C730 328 856 342 992 376',6)}</g>${shadow(556,128,142,15)}`;
-const ledge=`<path fill="${PAPER}" filter="url(#wobble)" d="M640 272 L640 66 C560 60 462 62 372 70 C290 78 216 94 172 126 C136 154 152 194 214 218 C308 250 474 262 640 272 Z"/>
-<g fill="none" stroke="${INK}" stroke-linecap="round" filter="url(#wobble)">${line('M226 166 C298 154 384 160 456 174',5)}${line('M304 206 C384 200 476 208 566 222',5)}</g>${shadow(396,76,96,10)}`;
+// books from the top down: width, nudge, cover, pen
+const PILE=[[470,-8,'#fefefe',INK],[560,12,'#ffc93c','#5a3000'],[520,-14,INK,'#fefefe'],[590,10,'#fefefe',INK],[555,-4,'#58b368','#0c3a1c']];
+function room(){
+  const g=$('#room').getContext('2d'),w=$('#pile').getContext('2d');seed=23;
+  for(const c of [g,w]){c.canvas.width=Math.round(W*D);c.canvas.height=Math.round(H*D);c.scale(D,D);c.lineCap=c.lineJoin='round'}
+  view(g);
+  const s=L.s,first=12,foot=phone?H*.485:H-3,bh=(foot-L.y-first*s)/s/5;
+  // top cover, seen at an angle
+  w.save();w.translate(L.x,L.y);w.scale(s,s);
+  const [bw,dx]=PILE[0],l=dx-bw/2,rr=l+bw,top=new Path2D(`M${l+6} ${first+1} L${l+36} ${first-38} L${rr-36} ${first-38} L${rr-6} ${first+1} Z`);
+  w.fillStyle=PAPER;w.fill(top);pencil(w,top,[l,first-40,rr,first],2400,(x,y)=>Math.hypot((x-12)/135,(y-first+12)/16)<1?.75:.07,()=>.04,13,INK,.45);sketch(w,top,INK,1.8);
+  w.restore();
+  books.forEach(({a,c,title},i)=>{
+    const [bw,dx,cover,pen]=PILE[i],pad=6,cw=(bw+pad*2)*s,ch=(bh+4)*s;
+    a.style.cssText=`left:${L.x+(dx-bw/2-pad)*s}px;top:${L.y+(first+i*bh-2)*s}px;width:${cw}px;height:${ch}px`;
+    c.width=Math.round(cw*D);c.height=Math.round(ch*D);
+    const b=c.getContext('2d');b.scale(D*s,D*s);b.translate(pad,2);b.lineCap=b.lineJoin='round';
+    const p=new Path2D(`M4 1 Q-4 ${bh/2} 4 ${bh-1} L${bw-4} ${bh-1} Q${bw+4} ${bh/2} ${bw-4} 1 Z`);
+    b.fillStyle=cover;b.fill(p);
+    pencil(b,p,[-4,0,bw+4,bh],3200,(x,y)=>.03+.5*Math.pow(clamp(y/bh,0,1),3)+(x>bw-30||x<14?.2:0),()=>.02,15,pen,.36);
+    sketch(b,p,cover===INK?PAPER:pen,2);
+    for(const t of [30,40])for(const x of [t,bw-t])sketch(b,new Path2D(`M${x} 3 Q${x-3} ${bh/2} ${x} ${bh-3}`),pen,2);
+    b.fillStyle=pen;b.font=`${bh*(phone?.66:.6)}px "Young Serif",Georgia,serif`;b.textAlign='center';b.textBaseline='middle';b.fillText(title,bw/2,bh*.48);
+  });
+}
+// the window: a sunny day with a mountain, the sea and grass
+function view(g){
+  const x0=W*(phone?.07:.555),x1=W*(phone?.93:.972),y0=H*(phone?.03:.05),y1=phone?L.y+26*L.s:H*.83,w=x1-x0,h=y1-y0;
+  g.save();g.translate(x0,y0);const u=w/600,v=h/620,X=n=>n*u,Y=n=>n*v;
+  const P=(...q)=>{const p=new Path2D();p.addPath(new Path2D(q.map(t=>typeof t==='string'?t:`${X(t[0])} ${Y(t[1])}`).join(' ')));return p};
+  const box=[0,0,w,h],n=phone?.35:1,whole=new Path2D();whole.rect(0,0,w,h);
+  g.save();g.clip(whole);
+  const sky=g.createLinearGradient(0,0,0,h*.7);sky.addColorStop(0,'#7cc8f5');sky.addColorStop(1,'#d8f1fb');g.fillStyle=sky;g.fill(whole);
+  pencil(g,whole,box,2600*n,(x,y)=>.55-y/h*.6,()=>-.1,26,'#fefefe',.4);
+  // sun
+  const sx=X(505),sy=Y(105),sr=Math.min(X(48),Y(60));const sun=new Path2D();sun.arc(sx,sy,sr,0,7);
+  g.fillStyle='#ffd02e';g.fill(sun);pencil(g,sun,[sx-sr,sy-sr,sx+sr,sy+sr],700*n,(x,y)=>x+y>sx+sy?.55:.08,()=>-.8,11,'#f08a12',.55);
+  g.strokeStyle='#ffd02e';g.lineWidth=phone?2:4;
+  for(let i=0;i<12;i++){const a=i*Math.PI/6+.1,q=sr*1.25,t=sr*(i%2?1.5:1.65);g.beginPath();g.moveTo(sx+Math.cos(a)*q,sy+Math.sin(a)*q);g.lineTo(sx+Math.cos(a)*t,sy+Math.sin(a)*t);g.stroke()}
+  // clouds
+  g.fillStyle=PAPER;for(const [a,b,q] of [[70,200,1],[395,245,.8]]){g.beginPath();for(const [m,o,z] of [[0,0,26],[30,-14,34],[66,-6,28],[92,4,20]]){const k=q*Math.min(u,v);g.moveTo(X(a)+(m+z)*k,Y(b)+o*k);g.arc(X(a)+m*k,Y(b)+o*k,z*k,0,7)}g.fill()}
+  const land=(p,col,pen,count,dir,al=.45,top=0)=>{g.fillStyle=col;g.fill(p);pencil(g,p,[0,top,w,h],count*n,()=>.6,dir,14,pen,al)};
+  // sea, mountain, grass
+  land(P('M',[0,400],'L',[600,400],'L',[600,520],'L',[0,520],'Z'),'#2ea7c9','#d8f1fb',900,()=>0,.5,Y(395));
+  const mt=P('M',[60,420],'C',[150,400],[185,350],[215,290],'L',[236,232],'L',[275,216],'L',[345,222],'L',[378,244],'L',[398,310],'C',[430,370],[480,400],[570,420],'Z');
+  land(mt,'#7a6bb5','#463a86',2600,(x)=>x<X(300)?2.1:1.1,.5,Y(215));
+  land(P('M',[60,420],'C',[170,375],[260,385],[330,372],'C',[430,372],[500,405],[570,420],'Z'),'#4f9d5d','#1f5f35',900,()=>1.3,.5,Y(370));
+  land(P('M',[-5,455],'C',[120,425],[250,440],[370,455],'C',[460,465],[540,445],[605,432],'L',[605,625],'L',[-5,625],'Z'),'#7ccb4f','#2f8a2c',5200,()=>-1.45,.6,Y(430));
+  for(let i=0;i<(phone?14:34);i++){const a=rnd()*w,b=Y(475+rnd()*120);g.fillStyle=i%3?PAPER:'#ffd02e';g.beginPath();g.arc(a,b,phone?1.1:2.6,0,7);g.fill()}
+  g.restore();
+  // frame
+  const t=phone?6:13,bars=new Path2D();bars.rect(-t/2,-t/2,w+t,h+t);bars.moveTo(w/2,0);bars.lineTo(w/2,h);bars.moveTo(0,h*.5);bars.lineTo(w,h*.5);
+  g.lineJoin='miter';g.strokeStyle=INK;g.lineWidth=t+3;g.stroke(bars);g.strokeStyle=PAPER;g.lineWidth=t;g.stroke(bars);
+  g.fillStyle=PAPER;g.fillRect(-t*2.2,h+t*.2,w+t*4.4,t*1.5);
+  g.restore();
+}
 
-/* ---------- grain: blue specks show on white, white specks on blue ---------- */
-(()=>{const n=300,c=document.createElement('canvas');c.width=c.height=n*2;const g=c.getContext('2d');g.scale(2,2);
-  for(let i=0;i<7600;i++){g.globalAlpha=.1+rnd()*.3;g.fillStyle=INK;g.fillRect(rnd()*n,rnd()*n,.7+rnd()*.7,.7+rnd()*.7)}
-  for(let i=0;i<5200;i++){g.globalAlpha=.05+rnd()*.2;g.fillStyle=PAPER;g.fillRect(rnd()*n,rnd()*n,.6+rnd()*.7,.6+rnd()*.7)}
-  for(let i=0;i<60;i++){g.globalAlpha=.5;g.fillStyle=PAPER;g.fillRect(rnd()*n,rnd()*n,1.2,1.2)}
-  const e=$('#grain');e.style.backgroundImage=`url(${c.toDataURL()})`;e.style.backgroundSize=n+'px '+n+'px'})();
+/* ---------- texture in the beam ---------- */
 const dust=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=INK;
   for(let i=0;i<46000;i++){g.globalAlpha=.12+rnd()*.5;g.fillRect(rnd()*512,rnd()*512,1+rnd()*1.2,1+rnd()*1.2)}return c})();
 
@@ -188,7 +223,7 @@ function light(i){if(i===lit)return;lit=i;items.forEach((it,j)=>it.li.classList.
 
 function draw(){
   const {c,e,h,a1,a2,s}=pose(),th=aim.v*RAD;
-  // sky and beam
+  // beam
   bg.setTransform(D,0,0,D,0,0);bg.clearRect(0,0,W,H);
   if(glow.v>.01){
     const ux=Math.cos(th),uy=Math.sin(th),nx=-uy,ny=ux,far=Math.hypot(W,H)*1.3;
@@ -209,26 +244,12 @@ function draw(){
     items.forEach((it,i)=>{const dx=it.x-rx,dy=it.y-ry,al=dx*ux+dy*uy,off=Math.abs(dx*nx+dy*ny);
       const edge=hw+Math.tan(8*RAD)*al;it.label.style.setProperty('--g',lit<0&&al>0?(clamp(1-off/edge,0,1)*clamp(glow.v,0,1)*.85).toFixed(2):'0')});
   }
-  sky(bg);
   // lamp
   lg.setTransform(D,0,0,D,0,0);lg.clearRect(0,0,W,H);
   const put=(sh,x,y,r)=>{lg.save();lg.translate(x,y);lg.rotate(r);lg.scale(s,s);lg.drawImage(sh.c,-sh.ox,-sh.oy,sh.w,sh.h);lg.restore()};
   put(lowerArm,c.x,c.y,a1);put(base,L.x,L.y,0);put(upperArm,e.x,e.y,a2);put(boltElbow,e.x,e.y,a2);
   put(head,h.x,h.y,th-Math.PI);put(boltHead,h.x,h.y,th-Math.PI);
 }
-let skyC=null,skyKey='';
-function sky(g){
-  const key=W+'x'+H+D;
-  if(key!==skyKey){skyKey=key;skyC=document.createElement('canvas');skyC.width=back.width;skyC.height=back.height;
-    const k=skyC.getContext('2d');k.scale(D,D);k.fillStyle=k.strokeStyle=PAPER;k.lineCap='round';seed=31;
-    const blob=(x,y,r)=>{k.beginPath();for(let i=0;i<=40;i++){const a=i/40*6.2832,q=r*(1+Math.sin(a*5+x)*.012+Math.sin(a*9+y)*.014);k.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}k.fill()};
-    const plus=(x,y,r)=>{k.lineWidth=r*.26;k.beginPath();k.moveTo(x-r,y+.6);k.lineTo(x+r,y-.4);k.moveTo(x+.4,y-r);k.lineTo(x-.3,y+r);k.stroke()};
-    if(phone){blob(W*.14,H*.098,Math.min(W*.049,24));blob(W*.2,H*.024,2);blob(W*.75,H*.072,2.6);blob(W*.47,H*.02,1.6);plus(W*.035,H*.2,5);plus(W*.96,H*.13,5)}
-    else{const u=W/1440;blob(W*.858,H*.141,37*u);blob(W*.52,H*.134,3.4*u);blob(W*.93,H*.23,3.6*u);blob(W*.31,H*.07,2.6*u);blob(W*.06,H*.2,2.6*u);plus(W*.72,H*.036,13*u)}
-  }
-  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(skyC,0,0);g.restore();
-}
-
 let last=0;
 function frame(now){
   requestAnimationFrame(frame);
@@ -249,7 +270,7 @@ function frame(now){
 const scene=$('.scene');
 function track(ev){
   const r=scene.getBoundingClientRect();pointer={x:ev.clientX-r.left,y:ev.clientY-r.top};lastMove=performance.now();
-  const li=ev.target.closest&&ev.target.closest('#menu li');light(ready&&li?items.findIndex(i=>i.li===li):-1);
+  const el=ev.target.closest&&ev.target.closest('#menu li,.book');light(ready&&el?Math.max(items.findIndex(i=>i.li===el),books.findIndex(b=>b.a===el)):-1);
 }
 scene.addEventListener('pointermove',track);scene.addEventListener('pointerdown',track);
 document.documentElement.addEventListener('pointerleave',()=>{pointer=null;light(-1)});
