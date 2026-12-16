@@ -7,7 +7,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 
 /* ---------- menu furniture ---------- */
-const NUM=['i','ii','iii','iv','v'];
+const NUM=[1,2,3,4,5];
 const items=[...document.querySelectorAll('#menu li')].map((li,i)=>{
   const t=li.textContent.trim();
   li.innerHTML=`<span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" filter="url(#wobble-s)"/></svg><b>${NUM[i]}</b></span><span class="word"><span class="pool" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path fill="#fefefe" opacity=".3" d="M9 49C8 18 52 4 101 5s94 15 91 46-45 46-94 45S11 80 9 49Z"/><path fill="#fefefe" filter="url(#wobble)" d="M18 50C17 25 57 12 101 13s83 13 81 38-38 38-83 37S20 75 18 50Z"/></svg></span><i>${t}</i></span>`;
