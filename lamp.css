@@ -122,6 +122,13 @@ html,body,.scroll{overscroll-behavior-x:none}
 }
 @media (prefers-reduced-motion:reduce){.js .rise,.pool,.mark circle,.mark b,.word i,.page,.post{transition:none!important}}
 
+/* white discs with a blue ring, so they read on the sky and on the hill */
+.social{position:absolute;z-index:6;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:14px}
+.social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink);color:var(--ink);transition:transform .2s,background .2s,color .2s}
+.social svg{width:18px;height:18px;fill:currentColor;display:block}
+.social a:hover{transform:translateY(-3px);background:var(--ink);color:var(--paper);border-color:var(--paper)}
+.social a:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+
 /* writings: 3 in a row, sized to fit the window */
 #page-writings article{max-width:1400px;padding:26px 76px 20px 40px}#page-writings h2{margin:0 0 18px;font-size:clamp(34px,5vw,68px)}
 #page-writings .posts{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;justify-content:start;max-width:max(500px,calc((100vh - 235px)*2.63 + 44px))}
