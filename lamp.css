@@ -154,11 +154,11 @@ html,body,.scroll{overscroll-behavior-x:none}
 .build .trio,.build .swap{margin:7px 0 0;max-width:none}.build .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.build .trio>*{margin-top:0!important}.build .duo{grid-template-columns:repeat(2,minmax(0,1fr))}
 .build .trio .post{zoom:.53}.build .swap{display:block}.build .swap .post{zoom:.66}
 .build .trio .note,.build .swap .note{font-size:18px;padding:2px 0 0 6px}.build .trio .arrow,.build .swap .arrow{width:48px;transform:none}.build .trio .note span{margin:12px 0 0 5px}.build .swap .note span{margin:12px 0 0 6px;font-size:18px;line-height:1.16}
-.build .one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:center;margin-top:16px}
+.build .one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:center}
 .build .one .note{display:flex;align-items:center;gap:16px;font-size:21px;line-height:1.2;padding:0}.build .one .arrow{width:92px;flex:none}.build .one .note span{transform:none;margin:0;max-width:600px}
 .piece figure .mock{height:auto;padding:0;background:none}
 @media (max-width:1020px){.page article.build{padding:18px 76px 40px 20px}.build h4{font-size:15px}.build .jobs,.build .fun{gap:10px}.build .job{padding:11px 11px 10px}.build .mock{zoom:.78}.build .fun{grid-template-columns:minmax(0,1fr)}.build .trio .post{zoom:.45}.build .swap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}.build .swap .post{zoom:.6}}
-@media (max-width:1020px){.build .one{gap:10px;margin-top:10px}.build .one .note{font-size:18px;gap:10px}.build .one .arrow{width:52px}}
+@media (max-width:1020px){.build .one{gap:10px}.build .one .note{font-size:18px;gap:10px}.build .one .arrow{width:52px}}
 @media (max-width:560px){.build .one{grid-template-columns:minmax(0,1fr)}.build .one .note{font-size:20px;align-items:flex-start;padding-left:10px}.build .one .arrow{width:30px;transform:rotate(-90deg);margin-top:8px}.page article.build{padding:18px 16px 50px}.build .jobs,.build .trio,.build .duo,.build .swap{grid-template-columns:minmax(0,1fr)}.build h4{font-size:19px}.build .mock{zoom:1}.build .trio .post,.build .swap .post{zoom:.8}}
 /* evals board: 2 columns, everything important above the fold */
 .page article.evals{max-width:1320px;padding:26px 76px 80px 40px}
